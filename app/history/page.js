@@ -223,7 +223,7 @@ export default function HistoryPage() {
       {/* Footer */}
       <footer className="footer">
         <p>
-          Powered by PlantVillage Dataset • Built with Next.js & OpenRouter AI
+          Powered by PlantVillage Dataset • Built with Next.js
         </p>
       </footer>
     </div>

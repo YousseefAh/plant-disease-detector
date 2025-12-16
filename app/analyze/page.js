@@ -3,7 +3,7 @@
 import { useState, useCallback } from 'react';
 import Link from 'next/link';
 import { useDropzone } from 'react-dropzone';
-import { processImageForAI, uploadToCloudinary, isValidImageFile, getFileSizeMB } from '@/lib/imageUtils';
+import { processImageForAnalysis, uploadToCloudinary, isValidImageFile, getFileSizeMB } from '@/lib/imageUtils';
 
 export default function AnalyzePage() {
   const [selectedImage, setSelectedImage] = useState(null);
@@ -63,8 +63,8 @@ export default function AnalyzePage() {
     setResult(null);
 
     try {
-      // Process image for AI
-      const { base64, mimeType } = await processImageForAI(selectedImage);
+      // Process image for analysis
+      const { base64, mimeType } = await processImageForAnalysis(selectedImage);
       
       // Upload to Cloudinary (optional, for storage)
       const cloudinaryResult = await uploadToCloudinary(base64, mimeType);
@@ -138,7 +138,7 @@ export default function AnalyzePage() {
       {/* Page Header */}
       <header className="page-header">
         <h1 className="page-title">🔬 Analyze Your Plant</h1>
-        <p className="page-subtitle">Upload a leaf image for AI-powered disease detection</p>
+        <p className="page-subtitle">Upload a leaf image for disease detection</p>
       </header>
 
       {/* Main Content */}

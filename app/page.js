@@ -9,7 +9,7 @@ export default function Home() {
           <div className="hero-icon">🌿</div>
           <h1 className="hero-title">Plant Disease Detection</h1>
           <p className="hero-subtitle">
-            AI-powered plant health analysis. Upload a leaf image and get instant disease 
+            Advanced plant health analysis. Upload a leaf image and get instant disease 
             identification, severity assessment, and treatment recommendations.
           </p>
           
@@ -53,10 +53,10 @@ export default function Home() {
           </div>
           
           <div className="feature-card">
-            <div className="feature-icon">🤖</div>
-            <h3 className="feature-title">AI-Powered</h3>
+            <div className="feature-icon">🔬</div>
+            <h3 className="feature-title">Smart Analysis</h3>
             <p className="feature-desc">
-              Advanced GPT-4 Vision model trained on the PlantVillage dataset for accurate detection.
+              Advanced vision analysis trained on the PlantVillage dataset for accurate detection.
             </p>
           </div>
           
@@ -107,7 +107,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="footer">
         <p>
-          Powered by PlantVillage Dataset • Built with Next.js & OpenRouter AI
+          Powered by PlantVillage Dataset • Built with Next.js
         </p>
       </footer>
     </div>
