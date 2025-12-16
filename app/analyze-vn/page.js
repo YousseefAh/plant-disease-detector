@@ -86,7 +86,7 @@ export default function AnalyzeVNPage() {
         <Link href="/" className="nav-logo">🌿 Plant Disease Detector</Link>
         <div className="nav-links">
           <Link href="/" className="nav-link">Home</Link>
-          <Link href="/analyze-vn" className="nav-link active">Analyze</Link>
+          <Link href="/analyze" className="nav-link">Analyze</Link>
           <Link href="/history" className="nav-link">History</Link>
         </div>
       </nav>

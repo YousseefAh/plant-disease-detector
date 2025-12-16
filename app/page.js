@@ -104,6 +104,19 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Alternative Analysis */}
+      <section className="features" style={{ background: '#ecfdf5', padding: '3rem 1rem' }}>
+        <div style={{ textAlign: 'center', maxWidth: '600px', margin: '0 auto' }}>
+          <h2 style={{ color: '#16a34a', marginBottom: '1rem' }}>Try Local Analysis</h2>
+          <p style={{ color: '#4b5563', marginBottom: '1.5rem' }}>
+            Use our local machine learning model for faster, offline plant disease detection.
+          </p>
+          <Link href="/analyze-vn" className="btn btn-primary">
+            🔬 Local Analysis
+          </Link>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="footer">
         <p>
