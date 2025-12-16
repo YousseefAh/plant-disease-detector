@@ -7,7 +7,6 @@ import { useDropzone } from 'react-dropzone';
 export default function AnalyzeVNPage() {
   const [selectedImage, setSelectedImage] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
-  const [userNotes, setUserNotes] = useState('');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
@@ -69,7 +68,7 @@ export default function AnalyzeVNPage() {
 
       setResult(data.data);
     } catch (err) {
-      setError(err.message || 'Failed to analyze image. Make sure local server is running.');
+      setError(err.message || 'Failed to analyze image. Please try again.');
     } finally {
       setIsAnalyzing(false);
     }
@@ -78,7 +77,6 @@ export default function AnalyzeVNPage() {
   const createFormData = () => {
     const formData = new FormData();
     formData.append('file', selectedImage);
-    formData.append('userNotes', userNotes);
     return formData;
   };
 
@@ -88,18 +86,14 @@ export default function AnalyzeVNPage() {
         <Link href="/" className="nav-logo">🌿 Plant Disease Detector</Link>
         <div className="nav-links">
           <Link href="/" className="nav-link">Home</Link>
-          <Link href="/analyze" className="nav-link">Analyze</Link>
-          <Link href="/analyze-vn" className="nav-link active">Local</Link>
+          <Link href="/analyze-vn" className="nav-link active">Analyze</Link>
           <Link href="/history" className="nav-link">History</Link>
         </div>
       </nav>
 
       <header className="page-header">
-        <h1 className="page-title">🔬 Local Analysis</h1>
-        <p className="page-subtitle">Direct connection to local ML model</p>
-        <p style={{ color: '#f59e0b', fontSize: '0.85rem', marginTop: '0.5rem' }}>
-          ⚠️ Requires local backend running on port 8000
-        </p>
+        <h1 className="page-title">🔬 Analyze Your Plant</h1>
+        <p className="page-subtitle">Upload a leaf image for disease detection</p>
       </header>
 
       <div className="analysis-container">
@@ -122,16 +116,6 @@ export default function AnalyzeVNPage() {
             </div>
           )}
 
-          <div className="notes-section">
-            <label className="notes-label">📝 Additional Notes (Optional)</label>
-            <textarea
-              className="notes-input"
-              placeholder="Any additional context about the plant..."
-              value={userNotes}
-              onChange={(e) => setUserNotes(e.target.value)}
-            />
-          </div>
-
           <button
             className={`analyze-btn ${selectedImage ? 'ready' : ''}`}
             onClick={analyzeImage}
@@ -143,7 +127,7 @@ export default function AnalyzeVNPage() {
                 Analyzing...
               </>
             ) : (
-              '🔍 Analyze with Local Model'
+              '🔍 Analyze Plant'
             )}
           </button>
 
@@ -242,7 +226,7 @@ export default function AnalyzeVNPage() {
       </div>
 
       <footer className="footer">
-        <p>Local ML Model • Development Only</p>
+        <p>Powered by PlantVillage Dataset • Built with Next.js</p>
       </footer>
     </div>
   );

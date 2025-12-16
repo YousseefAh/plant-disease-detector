@@ -49,11 +49,11 @@ export async function POST(request) {
       },
     });
   } catch (error) {
-    console.error('Local analysis error:', error);
+    console.error('Analysis error:', error);
     
-    let errorMessage = 'Failed to connect to local server';
+    let errorMessage = 'Analysis service unavailable';
     if (error.message.includes('ECONNREFUSED')) {
-      errorMessage = 'Local server not running. Start the backend on port 8000.';
+      errorMessage = 'Analysis service unavailable. Please try again later.';
     } else if (error.message) {
       errorMessage = error.message;
     }
