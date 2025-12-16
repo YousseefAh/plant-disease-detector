@@ -55,29 +55,46 @@ export default function AnalyzeVNPage() {
     setResult(null);
 
     try {
-      const response = await fetch('/api/analyze-vn', {
+      const formData = new FormData();
+      formData.append('file', selectedImage);
+
+      // Try to connect directly to local backend
+      const response = await fetch('http://localhost:8000/predict', {
         method: 'POST',
-        body: createFormData(),
+        body: formData,
       });
 
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.error || 'Analysis failed');
+      if (!response.ok) {
+        throw new Error('Backend error');
       }
 
-      setResult(data.data);
+      const result = await response.json();
+      
+      // Format the response to match expected format
+      setResult({
+        disease: result.disease || 'Unknown',
+        severity: result.severity || 'unknown',
+        severity_ratio: result.severity_ratio || 0,
+        symptoms: result.symptoms || [],
+        affected_areas: result.affected_areas || [],
+        treatment: result.treatment || [],
+        confidence: result.confidence || 0,
+        notes: result.notes || '',
+        time: result.time || '-',
+      });
     } catch (err) {
-      setError(err.message || 'Failed to analyze image. Please try again.');
+      let errorMsg = 'Backend service not running';
+      
+      if (err instanceof TypeError) {
+        errorMsg = 'Backend service not found. Make sure the local server is running on http://localhost:8000';
+      } else if (err.message) {
+        errorMsg = err.message;
+      }
+      
+      setError(errorMsg);
     } finally {
       setIsAnalyzing(false);
     }
-  };
-
-  const createFormData = () => {
-    const formData = new FormData();
-    formData.append('file', selectedImage);
-    return formData;
   };
 
   return (
